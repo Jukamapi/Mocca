@@ -10,18 +10,14 @@ if(UNIX)
     target_link_libraries(volk PRIVATE dl)
 endif()
 
-add_library(glm INTERFACE)
-target_include_directories(glm INTERFACE ${MOCCA_VENDOR})
-target_compile_definitions(glm INTERFACE
-    GLM_FORCE_RADIANS
-    GLM_FORCE_DEPTH_ZERO_TO_ONE
-)
+include(imgui)
 
 add_library(stb INTERFACE)
 target_include_directories(stb INTERFACE ${MOCCA_VENDOR})
 
 add_library(vma INTERFACE)
-target_include_directories(vma INTERFACE ${MOCCA_VENDOR})
+target_include_directories(vma SYSTEM INTERFACE ${MOCCA_VENDOR})
+target_link_libraries(vma INTERFACE Vulkan::Headers)
 
 # engine library
 add_library(mocca STATIC)
@@ -162,13 +158,16 @@ target_compile_definitions(mocca PUBLIC
     VK_NO_PROTOTYPES
     SHADER_DIR="${SPIRV_DIR}"
     ASSETS_DIR="${CMAKE_SOURCE_DIR}/assets"
+    GLM_FORCE_RADIANS
+    GLM_FORCE_DEPTH_ZERO_TO_ONE
+    GLM_ENABLE_EXPERIMENTAL
 )
 
 target_link_libraries(mocca PUBLIC
     volk
     SDL2::SDL2
     fastgltf
-    glm
+    glm::glm
     stb
     vma
     imgui

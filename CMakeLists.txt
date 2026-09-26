@@ -10,7 +10,6 @@ find_package(Vulkan REQUIRED)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
 include(dependencies)
-include(imgui)
 include(shaders)
 
 add_subdirectory(Mocca)

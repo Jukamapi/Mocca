@@ -1,9 +1,17 @@
 include(FetchContent)
 
 FetchContent_Declare(
+    glm
+    GIT_REPOSITORY https://github.com/g-truc/glm.git
+    GIT_TAG 1.0.1
+    GIT_SHALLOW TRUE
+)
+
+FetchContent_Declare(
     SDL2
     GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
     GIT_TAG release-2.28.x
+    GIT_SHALLOW TRUE
 )
 set(SDL_SHARED OFF CACHE BOOL "" FORCE)
 set(SDL_STATIC ON CACHE BOOL "" FORCE)
@@ -27,5 +35,7 @@ FetchContent_Declare(
     fastgltf
     GIT_REPOSITORY https://github.com/spnda/fastgltf.git
     GIT_TAG v0.7.2
+    GIT_SHALLOW TRUE
 )
-FetchContent_MakeAvailable(fastgltf)
+
+FetchContent_MakeAvailable(glm SDL2 fastgltf)
