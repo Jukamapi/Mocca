@@ -107,6 +107,7 @@ void MeshFeature::renderObjects(
     m_sortIndices.clear();
     m_sortIndices.reserve(objects.size());
 
+    // TODO MOCCA: implement the culling in a compute shader
     for(uint32_t i = 0; i < objects.size(); ++i)
     {
         if(m_scene->isVisible(objects[i], viewProj))

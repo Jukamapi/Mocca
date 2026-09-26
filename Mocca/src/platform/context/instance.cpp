@@ -60,6 +60,14 @@ Instance::Instance(const std::string& appName, const std::vector<const char*>& e
         // first I populate the create info, so I can utilise it during the instance creation
         populateDebugMessengerCreateInfo(debugCreateInfo);
         createInfo.pNext = (VkDebugUtilsMessengerCreateInfoEXT*)&debugCreateInfo;
+
+        VkValidationFeaturesEXT features{
+            .sType = VK_STRUCTURE_TYPE_VALIDATION_FEATURES_EXT,
+            .enabledValidationFeatureCount = static_cast<uint32_t>(m_validationFeatures.size()),
+            .pEnabledValidationFeatures = m_validationFeatures.data()
+        };
+
+        debugCreateInfo.pNext = &features;
     }
 
     VK_CHECK(vkCreateInstance(&createInfo, nullptr, &m_instance));

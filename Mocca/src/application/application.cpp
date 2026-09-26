@@ -11,11 +11,11 @@
 #include <cstdint>
 #include <thread>
 
+// TODO MOCCA: add a lot more comments to explain stuff
+
 // TODO MOCCA: improve the cmake
 
-// TODO MOCCA: optimize the rendering, check all the waits if they are needed/in good place
-
-// TODO MOCCA: implement a class that will handle the events/inputs
+// TODO MOCCA: optimize the rendering, check all the barriers/fences/semaphores if they are needed/in good place
 
 // this utilizes extent provider to somewhat respect the boundaries of architecture
 // and so it doesn't have to include sdl as much since it's big

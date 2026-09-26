@@ -49,5 +49,8 @@ private:
     std::vector<const char*> m_validationLayers{"VK_LAYER_KHRONOS_validation"};
 
     // TODO MOCCA: IMPORTANT - add this for best practices checks from vulkan
-    // std::vector<VkValidationFeatureEnableEXT> m_validationFeatures{VK_VALIDATION_FEATURE_ENABLE_BEST_PRACTICES_EXT};
+    std::vector<VkValidationFeatureEnableEXT> m_validationFeatures{
+        //    VK_VALIDATION_FEATURE_ENABLE_BEST_PRACTICES_EXT,
+        //    VK_VALIDATION_FEATURE_ENABLE_SYNCHRONIZATION_VALIDATION_EXT
+    };
 };
