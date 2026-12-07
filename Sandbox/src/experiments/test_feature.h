@@ -18,11 +18,21 @@ public:
 
     void onRender(VkCommandBuffer cmd, VkImageView drawImageView, uint32_t frameIndex) override;
 
-    void onImgui() override;
-
     void onResize(uint32_t width, uint32_t height) override;
 
     RenderPassType getType() const override;
+
+    void drawControls();
+
+    const char* getName() const override
+    {
+        return "Background compute";
+    }
+
+    bool isToggleable() const override
+    {
+        return true;
+    }
 
 private:
     VkDevice m_device{VK_NULL_HANDLE};

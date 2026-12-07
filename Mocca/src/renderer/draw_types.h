@@ -55,3 +55,13 @@ struct alignas(16) GlobalRenderData
     glm::vec4 sunlightColor;
 };
 static_assert(sizeof(GlobalRenderData) == 256, "GlobalRenderData must match the std140 scene data");
+
+struct SceneLightingSettings
+{
+    glm::vec3 ambientColor{1.0f};
+    float ambientIntensity{0.2f};
+
+    glm::vec3 sunlightDirection{0.5f, 1.0f, 0.5f};
+    glm::vec3 sunlightColor{1.0f};
+    float sunlightIntensity{1.5f};
+};

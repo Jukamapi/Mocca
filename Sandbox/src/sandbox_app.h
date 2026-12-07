@@ -20,6 +20,8 @@ public:
 
 private:
     std::unique_ptr<CameraController> m_cameraController;
+    bool m_autoRotate{false};
+    float m_rotationTime{0.0f};
     // TODO MOCCA:
     // std::unordered_map<std::string, std::shared_ptr<LoadedGLTF>> m_loadedScenes;
 };

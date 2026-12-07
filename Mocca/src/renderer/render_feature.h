@@ -17,10 +17,14 @@ public:
     virtual void onUpdate(float deltaTime) {}
     virtual void onImgui() {}
 
+    virtual const char* getName() const = 0;
+    virtual bool isToggleable() const = 0;
+
     void setEnabled(bool state)
     {
         m_isEnabled = state;
     }
+
     bool isEnabled() const
     {
         return m_isEnabled;

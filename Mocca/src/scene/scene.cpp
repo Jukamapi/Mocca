@@ -37,14 +37,18 @@ GlobalRenderData Scene::getRenderData(float aspectRatio) const
     glm::mat4 view = m_camera.getViewMatrix();
     glm::mat4 proj = m_camera.getProjectionMatrix(aspectRatio);
 
+    const glm::vec3 direction = m_lightingSettings.sunlightDirection;
+    const glm::vec3 normalizedDirection =
+        glm::dot(direction, direction) > 0.0001f ? glm::normalize(direction) : glm::vec3(0.0f, 1.0f, 0.0f);
+
     return GlobalRenderData{
         .view = view,
         .proj = proj,
         .viewproj = proj * view,
         .cameraPosition = glm::vec4(m_camera.position, 1.0f),
-        .ambientColor = glm::vec4(0.2f, 0.2f, 0.2f, 1.0f),
-        .sunlightDirection = glm::vec4(glm::normalize(glm::vec3(0.5f, 1.0f, 0.5f)), 0.0f),
-        .sunlightColor = glm::vec4(1.0f, 1.0f, 1.0f, 1.5f)
+        .ambientColor = glm::vec4(m_lightingSettings.ambientColor * m_lightingSettings.ambientIntensity, 1.0f),
+        .sunlightDirection = glm::vec4(normalizedDirection, 0.0f),
+        .sunlightColor = glm::vec4(m_lightingSettings.sunlightColor, m_lightingSettings.sunlightIntensity)
     };
 }
 

@@ -14,13 +14,21 @@ class MeshFeature : public RenderFeature
 public:
     MeshFeature(Renderer& renderer, AssetManager& assetManager, const Scene& scene);
 
-
     void onRender(VkCommandBuffer cmd, VkImageView drawImageView, uint32_t frameIndex) override;
-
 
     void onResize(uint32_t width, uint32_t height) override;
 
     RenderPassType getType() const override;
+
+    const char* getName() const override
+    {
+        return "Mesh rendering";
+    }
+
+    bool isToggleable() const override
+    {
+        return true;
+    }
 
 private:
     void renderObjects(

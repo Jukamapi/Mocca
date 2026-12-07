@@ -98,23 +98,17 @@ void TestFeature::onRender(VkCommandBuffer cmd, VkImageView drawImageView, uint3
     vkCmdDispatch(cmd, std::ceil(m_drawExtent.width / 16.0), std::ceil(m_drawExtent.height / 16.0), 1);
 }
 
-void TestFeature::onImgui()
+void TestFeature::drawControls()
 {
-    if(ImGui::Begin("background"))
-    {
+    ComputeEffect& selected = m_backgroundEffects[m_currentBackgroundEffect];
 
-        ComputeEffect& selected = m_backgroundEffects[m_currentBackgroundEffect];
+    ImGui::Text("Selected effect: %s", selected.name);
+    ImGui::SliderInt("Effect", &m_currentBackgroundEffect, 0, static_cast<int>(m_backgroundEffects.size()) - 1);
 
-        ImGui::Text("Selected effect: %s", selected.name);
-
-        ImGui::SliderInt("Effect Index", &m_currentBackgroundEffect, 0, m_backgroundEffects.size() - 1);
-
-        ImGui::InputFloat4("data1", (float*)&selected.data.data1);
-        ImGui::InputFloat4("data2", (float*)&selected.data.data2);
-        ImGui::InputFloat4("data3", (float*)&selected.data.data3);
-        ImGui::InputFloat4("data4", (float*)&selected.data.data4);
-    }
-    ImGui::End();
+    ImGui::InputFloat4("data1", &selected.data.data1.x);
+    ImGui::InputFloat4("data2", &selected.data.data2.x);
+    ImGui::InputFloat4("data3", &selected.data.data3.x);
+    ImGui::InputFloat4("data4", &selected.data.data4.x);
 }
 
 void TestFeature::onResize(uint32_t width, uint32_t height)

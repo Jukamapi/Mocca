@@ -33,12 +33,12 @@ void TriangleFeature::onRender(VkCommandBuffer cmd, VkImageView drawImageView, u
     vkCmdDraw(cmd, 3, 1, 0, 0);
 }
 
-void TriangleFeature::onResize(uint32_t width, uint32_t height)
-{
-    m_drawExtent = {width, height};
-}
-
 RenderPassType TriangleFeature::getType() const
 {
     return RenderPassType::Graphics;
+}
+
+void TriangleFeature::onResize(uint32_t width, uint32_t height)
+{
+    m_drawExtent = {width, height};
 }

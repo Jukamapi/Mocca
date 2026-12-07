@@ -29,9 +29,15 @@ public:
     {
         return m_camera;
     }
+
     const Camera& getCamera() const
     {
         return m_camera;
+    }
+
+    SceneLightingSettings& getLightingSettings()
+    {
+        return m_lightingSettings;
     }
 
     void registerNode(const std::string& name, std::shared_ptr<Node> node)
@@ -51,4 +57,5 @@ private:
 
     DrawContext m_drawContext;
     Camera m_camera;
+    SceneLightingSettings m_lightingSettings;
 };

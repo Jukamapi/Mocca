@@ -18,6 +18,16 @@ public:
 
     RenderPassType getType() const override;
 
+    const char* getName() const override
+    {
+        return "Triangle";
+    }
+
+    bool isToggleable() const override
+    {
+        return true;
+    }
+
 private:
     VkDevice m_device{VK_NULL_HANDLE};
     VkImageView m_drawImageView{VK_NULL_HANDLE};

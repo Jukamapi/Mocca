@@ -11,5 +11,15 @@ public:
 
     RenderPassType getType() const override;
 
+    const char* getName() const override
+    {
+        return "ImGui overlay";
+    }
+
+    bool isToggleable() const override
+    {
+        return false;
+    }
+
 private:
 };
