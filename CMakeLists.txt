@@ -14,5 +14,3 @@ include(shaders)
 
 add_subdirectory(Mocca)
 add_subdirectory(Sandbox)
-
-add_compile_options(-ftime-trace)
