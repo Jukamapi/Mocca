@@ -22,12 +22,12 @@ SandboxApp::SandboxApp(uint32_t width, uint32_t height, const std::string& title
 void SandboxApp::onInit()
 {
 
-    auto sponzaModel = m_assetManager->loadModel("sponza-png.glb");
+    auto helmetModel = m_assetManager->loadModel("DamagedHelmet.glb");
 
-    if(sponzaModel)
+    if(helmetModel)
     {
-        auto sponzaNode = m_scene->instantiate(sponzaModel);
-        m_scene->addRootNode("sponza", sponzaNode);
+        auto helmetNode = m_scene->instantiate(helmetModel);
+        m_scene->addRootNode("helmet", helmetNode);
     }
 
     m_scene->getCamera().position = glm::vec3(1.0f, 0.0f, 0.0f);
@@ -50,12 +50,12 @@ void SandboxApp::onTick(float deltaTime)
     if(m_autoRotate)
         m_rotationTime += deltaTime;
 
-    if(auto sponza = m_scene->getNode("sponza"))
+    if(auto helmet = m_scene->getNode("helmet"))
     {
         glm::mat4 translation = glm::translate(glm::mat4(1.0f), glm::vec3(2.5f, 0.0f, 0.0f));
         glm::mat4 rotation = glm::rotate(glm::mat4(1.0f), m_rotationTime, glm::vec3(0.0f, 1.0f, 0.0f));
 
-        sponza->setLocalTransform(translation * rotation);
+        helmet->setLocalTransform(translation * rotation);
     }
 }
 
