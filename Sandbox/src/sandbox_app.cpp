@@ -21,13 +21,13 @@ SandboxApp::SandboxApp(uint32_t width, uint32_t height, const std::string& title
 
 void SandboxApp::onInit()
 {
-    auto structureModel = m_assetManager->loadModel("structure.glb");
+    // auto structureModel = m_assetManager->loadModel("structure.glb");
 
-    if(structureModel)
-    {
-        auto structureNode = m_scene->instantiate(structureModel);
-        m_scene->addRootNode("structure", structureNode);
-    }
+    // if(structureModel)
+    // {
+    //     auto structureNode = m_scene->instantiate(structureModel);
+    //     m_scene->addRootNode("structure", structureNode);
+    // }
 
     auto helmetModel = m_assetManager->loadModel("DamagedHelmet.glb");
 

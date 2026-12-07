@@ -64,7 +64,7 @@ MeshFeature::MeshFeature(Renderer& renderer, AssetManager& assetManager, const S
             .frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE,
             .enableDepthTest = true,
             .enableDepthWrite = false,
-            .blendMode = BlendMode::Additive,
+            .blendMode = BlendMode::Alpha,
         }
     );
 }

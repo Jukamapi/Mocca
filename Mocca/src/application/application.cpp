@@ -13,8 +13,6 @@
 
 // TODO MOCCA: add a lot more comments to explain stuff
 
-// TODO MOCCA: improve the cmake
-
 // TODO MOCCA: optimize the rendering, check all the barriers/fences/semaphores if they are needed/in good place
 
 // this utilizes extent provider to somewhat respect the boundaries of architecture

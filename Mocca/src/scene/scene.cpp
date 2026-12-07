@@ -41,8 +41,9 @@ GlobalRenderData Scene::getRenderData(float aspectRatio) const
         .view = view,
         .proj = proj,
         .viewproj = proj * view,
+        .cameraPosition = glm::vec4(m_camera.position, 1.0f),
         .ambientColor = glm::vec4(0.2f, 0.2f, 0.2f, 1.0f),
-        .sunlightDirection = glm::normalize(glm::vec4(0.5f, 1.0f, 0.5f, 1.0f)),
+        .sunlightDirection = glm::vec4(glm::normalize(glm::vec3(0.5f, 1.0f, 0.5f)), 0.0f),
         .sunlightColor = glm::vec4(1.0f, 1.0f, 1.0f, 1.5f)
     };
 }

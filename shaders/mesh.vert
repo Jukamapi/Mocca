@@ -6,8 +6,9 @@
 #include "input_structures.glsl"
 
 layout (location = 0) out vec3 outNormal;
-layout (location = 1) out vec3 outColor;
+layout (location = 1) out vec4 outColor;
 layout (location = 2) out vec2 outUV;
+layout (location = 3) out vec3 outWorldPosition;
 
 struct Vertex {
     vec3 position;
@@ -31,9 +32,11 @@ void main()
     Vertex v = PushConstants.vertexBuffer.vertices[gl_VertexIndex];
     vec4 position = vec4(v.position, 1.0f);
 
-    gl_Position = sceneData.viewproj * PushConstants.worldMatrix * position;
+    vec4 worldPosition = PushConstants.worldMatrix * position;
+    gl_Position = sceneData.viewproj * worldPosition;
 
-    outNormal = (PushConstants.worldMatrix * vec4(v.normal, 0.0f)).xyz;
-    outColor = v.color.xyz * materialData.colorFactors.xyz;
+    outNormal = transpose(inverse(mat3(PushConstants.worldMatrix))) * v.normal;
+    outColor = v.color * materialData.colorFactors;
     outUV = vec2(v.uv_x, v.uv_y);
+    outWorldPosition = worldPosition.xyz;
 }

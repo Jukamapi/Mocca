@@ -154,6 +154,10 @@ target_sources(mocca PUBLIC
 
 target_include_directories(mocca PUBLIC ${MOCCA_SRC})
 
+target_precompile_headers(mocca PRIVATE
+    ${MOCCA_SRC}/mocca_pch.h
+)
+
 target_compile_definitions(mocca PUBLIC
     VK_NO_PROTOTYPES
     SHADER_DIR="${SPIRV_DIR}"
