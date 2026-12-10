@@ -1,7 +1,6 @@
 #include "sandbox_app.h"
 
 #include "core/input.h"
-#include "experiments/imgui_feature.h"
 #include "experiments/mesh_feature.h"
 #include "experiments/test_feature.h"
 #include "experiments/triangle_feature.h"
@@ -22,13 +21,20 @@ SandboxApp::SandboxApp(uint32_t width, uint32_t height, const std::string& title
 void SandboxApp::onInit()
 {
 
-    auto helmetModel = m_assetManager->loadModel("DamagedHelmet.glb");
+    std::vector<std::shared_ptr<ModelAsset>> models = {
+        // m_assetManager->loadModel("DamagedHelmet.glb"),
+        m_assetManager->loadModel("AntiqueCamera.glb"),
+        // m_assetManager->loadModel("BoomBox.glb"),
+    };
 
-    if(helmetModel)
+    int i = 0;
+    for(auto& model : models)
     {
-        auto helmetNode = m_scene->instantiate(helmetModel);
-        m_scene->addRootNode("helmet", helmetNode);
+        auto node = m_scene->instantiate(model);
+        m_scene->addRootNode(std::format("{} {}", "model", i), node);
+        i++;
     }
+
 
     m_scene->getCamera().position = glm::vec3(1.0f, 0.0f, 0.0f);
     m_cameraController = std::make_unique<CameraController>(m_scene->getCamera());
@@ -39,8 +45,6 @@ void SandboxApp::onInit()
     // m_renderer->pushFeature(std::make_unique<TriangleFeature>(*m_renderer));
 
     m_renderer->pushFeature(std::make_unique<MeshFeature>(*m_renderer, *m_assetManager, *m_scene));
-
-    m_renderer->pushFeature(std::make_unique<ImguiFeature>());
 }
 
 void SandboxApp::onTick(float deltaTime)
@@ -48,19 +52,23 @@ void SandboxApp::onTick(float deltaTime)
     m_cameraController->update(deltaTime);
 
     if(m_autoRotate)
+    {
         m_rotationTime += deltaTime;
 
-    if(auto helmet = m_scene->getNode("helmet"))
-    {
-        glm::mat4 translation = glm::translate(glm::mat4(1.0f), glm::vec3(2.5f, 0.0f, 0.0f));
-        glm::mat4 rotation = glm::rotate(glm::mat4(1.0f), m_rotationTime, glm::vec3(0.0f, 1.0f, 0.0f));
+        for(auto& node : m_scene->getAllRootNodes())
+        {
+            glm::mat4 translation = glm::translate(glm::mat4(1.0f), glm::vec3(2.5f, 0.0f, 0.0f));
+            glm::mat4 rotation = glm::rotate(glm::mat4(1.0f), m_rotationTime, glm::vec3(0.0f, 1.0f, 0.0f));
 
-        helmet->setLocalTransform(translation * rotation);
+            node->setLocalTransform(translation * rotation);
+        }
     }
 }
 
 void SandboxApp::onImgui()
 {
+    ImGui::SetNextWindowBgAlpha(1.0f);
+
     ImGui::Begin("Renderer");
     if(ImGui::BeginTabBar("RendererTabs"))
     {

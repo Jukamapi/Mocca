@@ -39,7 +39,7 @@ Renderer::Renderer(const Window& window, ExtentProvider extentProvider)
           m_extentProvider()
       ),
       m_frameManager(m_context.getPhysicalDevice().getQueueFamilyIndices(), m_context.getLogicalDevice().getHandle()),
-      m_imGuiManager(m_context, window, m_swapchainManager.getSwapchain(), DRAW_FORMAT, DEPTH_FORMAT),
+      m_imGuiManager(m_context, window, DRAW_FORMAT, DEPTH_FORMAT),
       m_pipelineManager(m_context.getLogicalDevice().getHandle())
 {
     std::array materialBindings = {
@@ -230,6 +230,8 @@ VkCommandBuffer Renderer::recordCommandBuffer(uint32_t imageIndex)
             feature->onRender(commandBuffer, currentFrame.colorImage.getImageView(), frameIndex);
         }
     }
+
+    m_imGuiManager.render(commandBuffer);
 
     vkCmdEndRendering(commandBuffer);
 

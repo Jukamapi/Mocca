@@ -6,18 +6,11 @@
 
 class Context;
 class Window;
-class Swapchain;
 
 class ImGuiManager
 {
 public:
-    ImGuiManager(
-        const Context& context,
-        const Window& window,
-        const Swapchain& swapchain,
-        VkFormat colorFormat,
-        VkFormat depthFormat
-    );
+    ImGuiManager(const Context& context, const Window& window, VkFormat colorFormat, VkFormat depthFormat);
     ~ImGuiManager();
 
     ImGuiManager(const ImGuiManager&) = delete;
@@ -26,14 +19,11 @@ public:
     ImGuiManager(ImGuiManager&&) = delete;
     ImGuiManager& operator=(ImGuiManager&&) = delete;
 
-    void submit(std::function<void(VkCommandBuffer cmd)>&& function);
-
+    void render(VkCommandBuffer cmd);
     void beginFrame();
     void endFrame();
 
 private:
-    VkRenderingAttachmentInfo attachmentInfo(VkImageView view, VkClearValue* clear, VkImageLayout layout);
-
     VkDevice m_device{VK_NULL_HANDLE};
     VkDescriptorPool m_descriptorPool{VK_NULL_HANDLE};
 };

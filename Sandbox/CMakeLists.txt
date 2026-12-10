@@ -4,9 +4,6 @@ add_executable(sandbox
     src/sandbox_app.h
     src/sandbox_app.cpp
 
-    src/experiments/imgui_feature.h
-    src/experiments/imgui_feature.cpp
-
     src/experiments/test_feature.h
     src/experiments/test_feature.cpp
 

@@ -27,19 +27,19 @@ TestFeature::TestFeature(Renderer& renderer)
     m_skyPipeline = &pipelineManager.createComputePipeline("sky", m_descriptorLayout, skyShader);
     m_gradientPipeline = &pipelineManager.createComputePipeline("gradient", m_descriptorLayout, gradientShader);
 
-    // gradient first --------------------------------------------
+    // gradient first
     ComputeEffect gradient;
     gradient.pipeline = m_gradientPipeline;
     gradient.name = "gradient";
     gradient.data = {};
 
-    gradient.data.data1 = glm::vec4(1, 0, 0, 1);
-    gradient.data.data2 = glm::vec4(0, 0, 1, 1);
+    gradient.data.data1 = glm::vec4(1, 1, 1, 1);
+    gradient.data.data2 = glm::vec4(0, 0, 0, 1);
 
     m_backgroundEffects.push_back(gradient);
 
 
-    // sky ------------------------------------------------
+    // sky
     ComputeEffect sky;
     sky.pipeline = m_skyPipeline;
     sky.name = "sky";

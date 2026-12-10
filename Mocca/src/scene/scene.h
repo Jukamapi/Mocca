@@ -45,6 +45,11 @@ public:
         m_nodeRegistry[name] = std::move(node);
     }
 
+    std::vector<std::shared_ptr<Node>>& getAllRootNodes()
+    {
+        return m_rootNodes;
+    }
+
     GlobalRenderData getRenderData(float aspectRatio) const;
 
     std::shared_ptr<Node> instantiate(const std::shared_ptr<ModelAsset>& model, bool registerNamedNodes = true);

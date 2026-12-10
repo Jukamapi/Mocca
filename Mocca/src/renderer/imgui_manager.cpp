@@ -4,16 +4,13 @@
 
 
 #include "platform/context.h"
-#include "platform/presentation/swapchain.h"
 #include "platform/window.h"
 
 #include <imgui.h>
 #include <imgui_impl_sdl2.h>
 #include <imgui_impl_vulkan.h>
 
-ImGuiManager::ImGuiManager(
-    const Context& context, const Window& window, const Swapchain& swapchain, VkFormat colorFormat, VkFormat depthFormat
-)
+ImGuiManager::ImGuiManager(const Context& context, const Window& window, VkFormat colorFormat, VkFormat depthFormat)
     : m_device(context.getLogicalDevice().getHandle())
 {
 
@@ -72,6 +69,15 @@ ImGuiManager::ImGuiManager(
     };
 
     ImGui_ImplVulkan_Init(&initInfo);
+}
+
+void ImGuiManager::render(VkCommandBuffer cmd)
+{
+    ImDrawData* drawData = ImGui::GetDrawData();
+    if(!drawData)
+        return;
+
+    ImGui_ImplVulkan_RenderDrawData(drawData, cmd);
 }
 
 
