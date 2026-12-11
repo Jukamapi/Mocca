@@ -25,6 +25,7 @@ void SandboxApp::onInit()
         // m_assetManager->loadModel("DamagedHelmet.glb"),
         m_assetManager->loadModel("AntiqueCamera.glb"),
         // m_assetManager->loadModel("BoomBox.glb"),
+        // m_assetManager->loadModel("DragonAttenuation.glb"),
     };
 
     int i = 0;
