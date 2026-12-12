@@ -107,8 +107,8 @@ The ImGui window has tabs for stats (FPS, frame time, a model rotation toggle), 
 
 ## Credits
 
-- Learned Vulkan 1.3 through [vkguide.dev](https://vkguide.dev). Mocca's layered architecture, RenderFeature system and scene code are my own design.
-- 
+- Learned Vulkan 1.3 through [vkguide.dev](https://vkguide.dev).
+
 ## License
 
 Mocca is released under the [MIT License](LICENSE).
